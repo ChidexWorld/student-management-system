@@ -1,0 +1,33 @@
+<h2>Students</h2>
+
+<form method="POST" action="/students/create" class="form-card">
+    <h3>Add New Student</h3>
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="idNumber" placeholder="ID Number" required>
+    <input type="text" name="major" placeholder="Major" required>
+    <input type="number" name="year" placeholder="Year" required>
+    <button type="submit" class="btn">Add Student</button>
+</form>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID Number</th>
+            <th>Name</th>
+            <th>Major</th>
+            <th>Year</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each students}}
+        <tr>
+            <td>{{idNumber}}</td>
+            <td>{{name}}</td>
+            <td>{{major}}</td>
+            <td>{{year}}</td>
+            <td><a href="/students/{{id}}" class="btn-sm">View Details</a></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

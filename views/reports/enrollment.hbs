@@ -1,0 +1,18 @@
+<h2>Enrollment Report by Major</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Major</th>
+            <th>Number of Students</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each enrollmentData}}
+        <tr>
+            <td>{{major}}</td>
+            <td>{{count}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

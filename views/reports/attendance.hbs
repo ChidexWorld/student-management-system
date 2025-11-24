@@ -1,0 +1,28 @@
+<h2>Attendance Report: {{course.name}}</h2>
+<p><strong>Course Code:</strong> {{course.courseCode}}</p>
+<p><strong>Instructor:</strong> {{course.instructor}}</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Late</th>
+            <th>Total</th>
+            <th>Attendance %</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each attendanceData}}
+        <tr>
+            <td>{{student.name}}</td>
+            <td>{{present}}</td>
+            <td>{{absent}}</td>
+            <td>{{late}}</td>
+            <td>{{total}}</td>
+            <td>{{percentage}}%</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>

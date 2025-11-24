@@ -1,0 +1,24 @@
+<h2>GPA Report</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Major</th>
+            <th>Courses</th>
+            <th>GPA</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each gpaData}}
+        <tr>
+            <td>{{student.idNumber}}</td>
+            <td>{{student.name}}</td>
+            <td>{{student.major}}</td>
+            <td>{{courseCount}}</td>
+            <td>{{gpa}}</td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
