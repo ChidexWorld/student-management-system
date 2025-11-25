@@ -1,0 +1,71 @@
+<h2>Attendance - {{course.name}}</h2>
+<div class="detail-card">
+    <p><strong>Course Code:</strong> {{course.courseCode}}</p>
+    <p><strong>Instructor:</strong> {{course.instructor}}</p>
+</div>
+
+<form method="POST" action="/attendance/mark" class="form-card">
+    <h3>Mark Attendance</h3>
+    <input type="hidden" name="courseId" value="{{course.id}}">
+
+    <label for="date">Date:</label>
+    <input type="date" id="date" name="date" value="{{today}}" required>
+
+    <label for="studentId">Student:</label>
+    <select id="studentId" name="studentId" required>
+        <option value="">Select Student</option>
+        {{#each students}}
+        <option value="{{id}}">{{name}} ({{idNumber}})</option>
+        {{/each}}
+    </select>
+
+    <label for="status">Status:</label>
+    <select id="status" name="status" required>
+        <option value="">Select Status</option>
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+        <option value="late">Late</option>
+    </select>
+
+    <button type="submit" class="btn">Mark Attendance</button>
+</form>
+
+<h3>Attendance Records</h3>
+{{#if attendances.length}}
+<table>
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>ID Number</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each attendances}}
+        <tr>
+            <td>{{studentName}}</td>
+            <td>{{idNumber}}</td>
+            <td>{{date}}</td>
+            <td>
+                <span class="status-badge status-{{status}}">{{status}}</span>
+            </td>
+            <td>
+                <form method="POST" action="/attendance/delete/{{id}}" style="display:inline;"
+                    onsubmit="return confirmDelete('Delete this record?')">
+                    <button type="submit" class="btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="no-data">No attendance records yet. Mark your first attendance!</p>
+{{/if}}
+
+<div class="action-buttons">
+    <a href="/attendance" class="btn btn-secondary">Back to Courses</a>
+    <a href="/reports/attendance/{{course.id}}" class="btn">View Report</a>
+</div>

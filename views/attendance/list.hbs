@@ -1,0 +1,20 @@
+<h2>Attendance</h2>
+<p>Select a course to view or mark attendance</p>
+
+{{#if courses.length}}
+<div class="card-grid">
+    {{#each courses}}
+    <div class="card">
+        <h3>{{courseCode}}</h3>
+        <p>{{name}}</p>
+        <p><small>Instructor: {{instructor}}</small></p>
+        <div class="card-actions">
+            <a href="/attendance/course/{{id}}" class="btn">Mark Attendance</a>
+            <a href="/reports/attendance/{{id}}" class="btn btn-secondary">View Report</a>
+        </div>
+    </div>
+    {{/each}}
+</div>
+{{else}}
+<p class="no-data">No courses available. Add a course first!</p>
+{{/if}}

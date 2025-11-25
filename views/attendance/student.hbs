@@ -1,0 +1,40 @@
+<h2>Attendance - {{student.name}}</h2>
+<div class="detail-card">
+    <p><strong>ID Number:</strong> {{student.idNumber}}</p>
+    <p><strong>Major:</strong> {{student.major}}</p>
+    <p><strong>Year:</strong> {{student.year}}</p>
+</div>
+
+<h3>Attendance Summary</h3>
+{{#if attendanceStats.length}}
+<table>
+    <thead>
+        <tr>
+            <th>Course</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Late</th>
+            <th>Total</th>
+            <th>Attendance %</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each attendanceStats}}
+        <tr>
+            <td>{{courseCode}} - {{courseName}}</td>
+            <td class="text-success">{{present}}</td>
+            <td class="text-danger">{{absent}}</td>
+            <td class="text-warning">{{late}}</td>
+            <td>{{total}}</td>
+            <td><strong>{{percentage}}%</strong></td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="no-data">No attendance records for this student yet.</p>
+{{/if}}
+
+<div class="action-buttons">
+    <a href="/students/{{student.id}}" class="btn btn-secondary">Back to Student</a>
+</div>

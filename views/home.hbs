@@ -1,11 +1,32 @@
-<div class="welcome">
-    <h2>Welcome to Student Management System</h2>
-    <p>Manage students, courses, grades, and attendance records efficiently.</p>
+<div class="dashboard">
+    <div class="welcome">
+        <h2>Welcome to Student Management System</h2>
+        <p>Manage students, courses, grades, and attendance records efficiently.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total Students</h3>
+            <p class="stat-number">{{stats.totalStudents}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Courses</h3>
+            <p class="stat-number">{{stats.totalCourses}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Average GPA</h3>
+            <p class="stat-number">{{stats.avgGPA}}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Today's Attendance</h3>
+            <p class="stat-number">{{stats.todayAttendance}}</p>
+        </div>
+    </div>
 
     <div class="card-grid">
         <div class="card">
             <h3>Students</h3>
-            <p>View and manage student records</p>
+            <p>View & Manage student records</p>
             <a href="/students" class="btn">View Students</a>
         </div>
 
@@ -22,9 +43,15 @@
         </div>
 
         <div class="card">
+            <h3>Attendance</h3>
+            <p>Track student attendance</p>
+            <a href="/attendance" class="btn">View Attendance</a>
+        </div>
+
+        <div class="card">
             <h3>Reports</h3>
             <p>Generate GPA and enrollment reports</p>
             <a href="/reports/gpa" class="btn">View Reports</a>
         </div>
     </div>
-</div>
+</div> 

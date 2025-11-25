@@ -6,11 +6,9 @@
   "scripts": {
     "start": "node --env-file=.env server.js",
     "dev": "node --env-file=.env --watch server.js",
-    "db:migrate": "sequelize-cli db:migrate",
-    "db:undo": "sequelize-cli db:migrate:undo",
-    "db:seed": "sequelize-cli db:seed:all",
-    "db:generate": "sequelize-cli migration:generate --name",
-    "db:model": "sequelize-cli model:generate --name"
+    "db:init": "node --env-file=.env db/init.js",
+    "db:seed": "node --env-file=.env db/seed.js",
+    "db:reset": "node  --env-file=.env db/reset.js"
   },
   "dependencies": {
     "express": "^5.1.0",

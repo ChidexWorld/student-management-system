@@ -1,18 +1,23 @@
+// ===== FILE: server.js (COMPLETE) =====
 const express = require("express");
 const { engine } = require("express-handlebars");
 const path = require("path");
-const { sequelize } = require("./models");
+const database = require("./config/database");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const NODE_ENV = process.env.NODE_ENV || "development";
 
-// Handlebars configuration
+// Handlebars configuration with helpers
 app.engine(
   "hbs",
   engine({
     extname: ".hbs",
     defaultLayout: "main",
+    helpers: {
+      eq: (a, b) => a === b,
+      inc: (value) => parseInt(value) + 1,
+    },
   })
 );
 app.set("view engine", "hbs");
@@ -24,15 +29,11 @@ app.use(express.json());
 app.use(express.static("public"));
 
 // Routes
-app.get("/", (req, res) => {
-  res.render("home", {
-    appName: process.env.APP_NAME || "Student Management System",
-  });
-});
-
+app.use("/", require("./routes/home"));
 app.use("/students", require("./routes/students"));
 app.use("/courses", require("./routes/courses"));
 app.use("/grades", require("./routes/grades"));
+app.use("/attendance", require("./routes/attendance"));
 app.use("/reports", require("./routes/reports"));
 
 // Error handling middleware
@@ -42,15 +43,16 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-sequelize
-  .sync()
+database
+  .connect()
   .then(() => {
     app.listen(PORT, () => {
       console.log(`🚀 Server running on http://localhost:${PORT}`);
       console.log(`📊 Environment: ${NODE_ENV}`);
-      console.log(`💾 Database: ${process.env.DB_DIALECT || "sqlite"}`);
+      console.log(`💾 Database: MySQL with Raw SQL`);
     });
   })
   .catch((err) => {
     console.error("❌ Unable to connect to database:", err);
+    process.exit(1);
   });

@@ -1,11 +1,18 @@
-<h2>GPA Report</h2>
+<div class="report-header">
+    <h2>GPA Report</h2>
+    <div class="report-actions">
+        <a href="/reports/enrollment" class="btn btn-secondary">Enrollment Report</a>
+    </div>
+</div>
 
+{{#if gpaData.length}}
 <table>
     <thead>
         <tr>
-            <th>Student ID</th>
-            <th>Name</th>
+            <th>Student Name</th>
+            <th>ID Number</th>
             <th>Major</th>
+            <th>Year</th>
             <th>Courses</th>
             <th>GPA</th>
         </tr>
@@ -13,12 +20,16 @@
     <tbody>
         {{#each gpaData}}
         <tr>
-            <td>{{student.idNumber}}</td>
-            <td>{{student.name}}</td>
-            <td>{{student.major}}</td>
+            <td><a href="/students/{{id}}">{{name}}</a></td>
+            <td>{{idNumber}}</td>
+            <td>{{major}}</td>
+            <td>{{year}}</td>
             <td>{{courseCount}}</td>
-            <td>{{gpa}}</td>
+            <td><strong>{{gpa}}</strong></td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{else}}
+<p class="no-data">No GPA data available. Add students and grades first!</p>
+{{/if}}

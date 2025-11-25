@@ -1,10 +1,17 @@
-<h2>Enrollment Report by Major</h2>
+<div class="report-header">
+    <h2>Enrollment Report by Major</h2>
+    <div class="report-actions">
+        <a href="/reports/gpa" class="btn btn-secondary">GPA Report</a>
+    </div>
+</div>
 
+{{#if enrollmentData.length}}
 <table>
     <thead>
         <tr>
             <th>Major</th>
             <th>Number of Students</th>
+            <th>Percentage</th>
         </tr>
     </thead>
     <tbody>
@@ -12,7 +19,11 @@
         <tr>
             <td>{{major}}</td>
             <td>{{count}}</td>
+            <td>{{percentage}}%</td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{else}}
+<p class="no-data">No enrollment data available. Add students first!</p>
+{{/if}}

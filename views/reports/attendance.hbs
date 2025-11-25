@@ -1,11 +1,15 @@
 <h2>Attendance Report: {{course.name}}</h2>
-<p><strong>Course Code:</strong> {{course.courseCode}}</p>
-<p><strong>Instructor:</strong> {{course.instructor}}</p>
+<div class="detail-card">
+    <p><strong>Course Code:</strong> {{course.courseCode}}</p>
+    <p><strong>Instructor:</strong> {{course.instructor}}</p>
+</div>
 
+{{#if attendanceData.length}}
 <table>
     <thead>
         <tr>
             <th>Student</th>
+            <th>ID Number</th>
             <th>Present</th>
             <th>Absent</th>
             <th>Late</th>
@@ -16,13 +20,22 @@
     <tbody>
         {{#each attendanceData}}
         <tr>
-            <td>{{student.name}}</td>
-            <td>{{present}}</td>
-            <td>{{absent}}</td>
-            <td>{{late}}</td>
+            <td><a href="/students/{{student.id}}">{{student.name}}</a></td>
+            <td>{{student.idNumber}}</td>
+            <td class="text-success">{{present}}</td>
+            <td class="text-danger">{{absent}}</td>
+            <td class="text-warning">{{late}}</td>
             <td>{{total}}</td>
-            <td>{{percentage}}%</td>
+            <td><strong>{{percentage}}%</strong></td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{else}}
+<p class="no-data">No attendance data for this course yet.</p>
+{{/if}}
+
+<div class="action-buttons">
+    <a href="/attendance/course/{{course.id}}" class="btn">Mark Attendance</a>
+    <a href="/courses/{{course.id}}" class="btn btn-secondary">Back to Course</a>
+</div>

@@ -1,19 +1,36 @@
 <h2>Students</h2>
 
-<form method="POST" action="/students/create" class="form-card">
-    <h3>Add New Student</h3>
-    <input type="text" name="name" placeholder="Name" required>
-    <input type="text" name="idNumber" placeholder="ID Number" required>
-    <input type="text" name="major" placeholder="Major" required>
-    <input type="number" name="year" placeholder="Year" required>
-    <button type="submit" class="btn">Add Student</button>
-</form>
+<div class="actions-bar">
+    <form method="GET" action="/students" class="search-form">
+        <input type="text" name="search" placeholder="Search students..." value="{{search}}">
+        <button type="submit" class="btn">Search</button>
+        {{#if search}}
+        <a href="/students" class="btn btn-secondary">Clear</a>
+        {{/if}}
+    </form>
+    <button onclick="showModal('addStudentModal')" class="btn">Add New Student</button>
+</div>
 
+<div id="addStudentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="hideModal('addStudentModal')">&times;</span>
+        <form method="POST" action="/students/create" class="form-card">
+            <h3>Add New Student</h3>
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="idNumber" placeholder="ID Number (e.g., STU001)" required>
+            <input type="text" name="major" placeholder="Major (e.g., Computer Science)" required>
+            <input type="number" name="year" placeholder="Year (1-6)" min="1" max="6" required>
+            <button type="submit" class="btn">Add Student</button>
+        </form>
+    </div>
+</div>
+
+{{#if students.length}}
 <table>
     <thead>
         <tr>
-            <th>ID Number</th>
             <th>Name</th>
+            <th>ID Number</th>
             <th>Major</th>
             <th>Year</th>
             <th>Actions</th>
@@ -22,12 +39,22 @@
     <tbody>
         {{#each students}}
         <tr>
-            <td>{{idNumber}}</td>
             <td>{{name}}</td>
+            <td>{{idNumber}}</td>
             <td>{{major}}</td>
             <td>{{year}}</td>
-            <td><a href="/students/{{id}}" class="btn-sm">View Details</a></td>
+            <td>
+                <a href="/students/{{id}}" class="btn-sm">View</a>
+                <a href="/attendance/student/{{id}}" class="btn-sm">Attendance</a>
+                <form method="POST" action="/students/delete/{{id}}" style="display:inline;"
+                    onsubmit="return confirmDelete('Delete {{name}}?')">
+                    <button type="submit" class="btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{else}}
+<p class="no-data">No students found. {{#if search}}Try a different search.{{else}}Add your first student!{{/if}}</p>
+{{/if}}

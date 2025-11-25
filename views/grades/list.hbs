@@ -1,20 +1,73 @@
 <h2>Grades</h2>
 
+<div class="actions-bar">
+    <button onclick="showModal('addGradeModal')" class="btn">Add New Grade</button>
+</div>
+
+<div id="addGradeModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="hideModal('addGradeModal')">&times;</span>
+        <form method="POST" action="/grades/create" class="form-card">
+            <h3>Add New Grade</h3>
+            <select name="studentId" required>
+                <option value="">Select Student</option>
+                {{#each students}}
+                <option value="{{id}}">{{name}} ({{idNumber}})</option>
+                {{/each}}
+            </select>
+            <select name="courseId" required>
+                <option value="">Select Course</option>
+                {{#each courses}}
+                <option value="{{id}}">{{courseCode}} - {{name}}</option>
+                {{/each}}
+            </select>
+            <select name="grade" required>
+                <option value="">Select Grade</option>
+                <option value="A">A (4.0)</option>
+                <option value="A-">A- (3.7)</option>
+                <option value="B+">B+ (3.3)</option>
+                <option value="B">B (3.0)</option>
+                <option value="B-">B- (2.7)</option>
+                <option value="C+">C+ (2.3)</option>
+                <option value="C">C (2.0)</option>
+                <option value="C-">C- (1.7)</option>
+                <option value="D+">D+ (1.3)</option>
+                <option value="D">D (1.0)</option>
+                <option value="F">F (0.0)</option>
+            </select>
+            <button type="submit" class="btn">Add Grade</button>
+        </form>
+    </div>
+</div>
+
+{{#if grades.length}}
 <table>
     <thead>
         <tr>
-            <th>Student</th>
+            <th>Student Name</th>
+            <th>ID Number</th>
             <th>Course</th>
             <th>Grade</th>
+            <th>Actions</th>
         </tr>
     </thead>
     <tbody>
         {{#each grades}}
         <tr>
             <td>{{Student.name}}</td>
+            <td>{{Student.idNumber}}</td>
             <td>{{Course.courseCode}} - {{Course.name}}</td>
-            <td>{{grade}}</td>
+            <td><strong>{{grade}}</strong></td>
+            <td>
+                <form method="POST" action="/grades/delete/{{id}}" style="display:inline;"
+                    onsubmit="return confirmDelete('Delete this grade?')">
+                    <button type="submit" class="btn-sm btn-danger">Delete</button>
+                </form>
+            </td>
         </tr>
         {{/each}}
     </tbody>
 </table>
+{{else}}
+<p class="no-data">No grades recorded yet. Add your first grade!</p>
+{{/if}}

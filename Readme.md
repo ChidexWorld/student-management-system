@@ -24,13 +24,13 @@ A clean, well-structured student management system built with Express.js, Handle
 - **Attendance Tracking**: Track student attendance by course
 - **Enrollment Reports**: Generate reports showing student distribution by major
 - **Normalized Database**: 3NF compliant schema design for data integrity
+- **Pure Raw SQL**: Direct SQL queries without ORM overhead for maximum performance and transparency
 
 ## 🛠 Tech Stack
 
 - **Backend**: Node.js (v20.6.0+), Express.js
 - **Templating**: Handlebars (express-handlebars)
-- **ORM**: Sequelize
-- **Database**: SQLite3
+- **Database**: SQLite3 with **Pure Raw SQL Queries** (No ORM)
 - **CSS**: Vanilla CSS (no frameworks)
 - **Environment**: Native Node.js `--env-file` flag
 - **Dev Tools**: Native Node.js `--watch` flag
@@ -40,19 +40,17 @@ A clean, well-structured student management system built with Express.js, Handle
 ```
 student-management-system/
 ├── config/
-│   ├── database.js              # Database configuration
-│   └── environment.js           # Environment variables helper
-├── migrations/
-│   ├── 20240101000001-create-students.js
-│   ├── 20240101000002-create-courses.js
-│   ├── 20240101000003-create-grades.js
-│   └── 20240101000004-create-attendances.js
-├── models/
-│   ├── index.js                 # Model initialization and relationships
-│   ├── Student.js               # Student model
-│   ├── Course.js                # Course model
-│   ├── Grade.js                 # Grade model (junction table)
-│   └── Attendance.js            # Attendance model
+│   └── database.js              # SQLite3 database wrapper
+├── db/
+│   ├── init.js                  # Create tables with raw SQL
+│   ├── seed.js                  # Seed database with sample data
+│   ├── reset.js                 # Reset and reinitialize database
+│   └── queries/
+│       ├── students.js          # Student SQL queries
+│       ├── courses.js           # Course SQL queries
+│       ├── grades.js            # Grade SQL queries
+│       ├── attendances.js       # Attendance SQL queries
+│       └── reports.js           # Report SQL queries
 ├── routes/
 │   ├── students.js              # Student routes
 │   ├── courses.js               # Course routes
@@ -78,13 +76,14 @@ student-management-system/
 ├── .env                        # Environment variables (create from .env.example)
 ├── .env.example                # Environment variables template
 ├── .gitignore                  # Git ignore file
-├── .sequelizerc                # Sequelize CLI configuration
 ├── package.json                # Dependencies and scripts
 ├── server.js                   # Application entry point
 └── README.md                   # This file
 ```
 
 ## 🗄 Database Schema
+
+All tables are created using **pure raw SQL queries** without any ORM.
 
 ### Students Table
 | Column    | Type    | Constraints                |
@@ -150,11 +149,10 @@ If you're using an older version of Node.js, consider upgrading or use the doten
 2. **Initialize npm and install dependencies**
    ```bash
    npm init -y
-   npm install express express-handlebars sequelize sqlite3
-   npm install --save-dev sequelize-cli
+   npm install express express-handlebars sqlite3
    ```
    
-   **Note**: We're using Node.js native `--env-file` and `--watch` flags (Node.js v20.6.0+), so no need for dotenv or nodemon packages.
+   **Note**: We're using pure raw SQL queries (no ORM like Sequelize), Node.js native `--env-file` and `--watch` flags (Node.js v20.6.0+).
 
 3. **Create all project files**
    - Copy all files from the provided code structure
@@ -167,11 +165,16 @@ If you're using an older version of Node.js, consider upgrading or use the doten
    - Edit `.env` file with your configuration
    - Default settings work out of the box for development
 
-5. **Run database migrations**
+5. **Initialize database and create tables**
    ```bash
-   npm run db:migrate
+   npm run db:init
    ```
-   This will create the `database.sqlite` file and all tables.
+   This will create the `database.sqlite` file and all tables using raw SQL.
+
+6. **(Optional) Seed database with sample data**
+   ```bash
+   npm run db:seed
+   ```
 
 6. **Start the server**
    ```bash
@@ -304,25 +307,44 @@ Groups students by major and displays:
 
 Uses SQL GROUP BY for efficient aggregation.
 
-## 🧪 Testing the System
+### Testing the System
 
 ### Sample Data Entry
 
+The system includes a seed script that adds sample data. You can also add data manually:
+
 **Add Sample Student:**
-- Name: John Doe
-- ID Number: STU001
-- Major: Computer Science
-- Year: 2
+```javascript
+// Using the studentQueries module
+const studentQueries = require('./db/queries/students');
+await studentQueries.create({
+  name: 'John Doe',
+  idNumber: 'STU001',
+  major: 'Computer Science',
+  year: 2
+});
+```
+
+**Direct SQL:**
+```sql
+INSERT INTO Students (name, idNumber, major, year) 
+VALUES ('John Doe', 'STU001', 'Computer Science', 2);
+```
 
 **Add Sample Course:**
-- Course Code: CS101
-- Name: Introduction to Programming
-- Instructor: Dr. Smith
+```javascript
+const courseQueries = require('./db/queries/courses');
+await courseQueries.create({
+  courseCode: 'CS101',
+  name: 'Introduction to Programming',
+  instructor: 'Dr. Smith'
+});
+```
 
 **Add Sample Grade:**
 ```javascript
-// Using Sequelize in Node.js console or route
-await Grade.create({
+const gradeQueries = require('./db/queries/grades');
+await gradeQueries.create({
   studentId: 1,
   courseId: 1,
   grade: 'A'
@@ -331,7 +353,8 @@ await Grade.create({
 
 **Add Sample Attendance:**
 ```javascript
-await Attendance.create({
+const attendanceQueries = require('./db/queries/attendances');
+await attendanceQueries.create({
   studentId: 1,
   courseId: 1,
   date: '2024-01-15',
@@ -431,95 +454,50 @@ npm run dev            # Start development server with auto-reload
 
 ### Database Commands
 
-#### Migration Commands
+#### Initialization Commands
 ```bash
-npm run db:migrate                    # Run all pending migrations
-npm run db:undo                       # Rollback last migration
-npm run db:generate migration-name    # Generate new migration file
+npm run db:init        # Create all database tables
+npm run db:seed        # Populate database with sample data
+npm run db:reset       # Delete database and reinitialize with sample data
 ```
 
 **Examples:**
 ```bash
-# Generate a new migration
-npm run db:generate add-email-to-students
-
-# The generated file will be in migrations/ folder
-# Edit it, then run:
-npm run db:migrate
-
-# If something goes wrong, rollback:
-npm run db:undo
-```
-
-#### Model Generation Commands
-```bash
-npm run db:model ModelName -- --attributes field1:type,field2:type
-```
-
-**Examples:**
-```bash
-# Generate Teacher model with migration
-npm run db:model Teacher -- --attributes name:string,subject:string,email:string
-
-# Generate Department model
-npm run db:model Department -- --attributes name:string,code:string
-```
-
-#### Seeding Commands
-```bash
-npm run db:seed        # Run all seeders to populate database with sample data
-```
-
-**To create a seeder:**
-```bash
-npx sequelize-cli seed:generate --name demo-students
-# Edit the generated file in seeders/
+# First time setup
+npm run db:init
 npm run db:seed
+
+# Reset everything and start fresh
+npm run db:reset
 ```
 
 ### Complete Database Workflow
 
 **Starting Fresh:**
 ```bash
-# 1. Delete existing database
-rm database.sqlite
+# 1. Initialize database
+npm run db:init
 
-# 2. Run migrations
-npm run db:migrate
-
-# 3. (Optional) Seed with sample data
+# 2. (Optional) Seed with sample data
 npm run db:seed
 
-# 4. Start server
+# 3. Start server
 npm run dev
 ```
 
-**Adding New Feature:**
+**Complete Reset:**
 ```bash
-# 1. Generate migration
-npm run db:generate add-phone-to-students
+# Delete and recreate everything
+npm run db:reset
 
-# 2. Edit migration file in migrations/
-# Add your changes (add column, create table, etc.)
-
-# 3. Run migration
-npm run db:migrate
-
-# 4. Update your model if needed
-# Edit models/Student.js
-
-# 5. Test changes
+# Start server
 npm run dev
 ```
 
-**Rollback Changes:**
-```bash
-# Undo last migration
-npm run db:undo
-
-# Check what migrations have run
-npx sequelize-cli db:migrate:status
-```
+**Adding New Tables:**
+1. Edit `db/init.js` to add new CREATE TABLE statement
+2. Create query file in `db/queries/your-table.js`
+3. Run `npm run db:reset` to recreate database
 
 ## 🛡 Error Handling
 
@@ -562,15 +540,12 @@ Created as a demonstration of a well-structured Express.js application with Sequ
 ### Migration Errors
 ```bash
 # Reset database
-rm database.sqlite
-npm run db:migrate
+npm run db:reset
 
-# Check migration status
-npx sequelize-cli db:migrate:status
-
-# Undo all migrations and start fresh
+# Or manually
 rm database.sqlite
-npm run db:migrate
+npm run db:init
+npm run db:seed
 ```
 
 ### Port Already in Use

@@ -1,0 +1,38 @@
+<h2>{{course.courseCode}} - {{course.name}}</h2>
+<div class="detail-card">
+    <p><strong>Instructor:</strong> {{course.instructor}}</p>
+</div>
+
+<h3>Students Enrolled</h3>
+{{#if students.length}}
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>ID Number</th>
+            <th>Grade</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each students}}
+        <tr>
+            <td>{{studentName}}</td>
+            <td>{{idNumber}}</td>
+            <td>{{grade}}</td>
+            <td>
+                <a href="/students/{{studentId}}" class="btn-sm">View Student</a>
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+{{else}}
+<p class="no-data">No students enrolled yet.</p>
+{{/if}}
+
+<div class="action-buttons">
+    <a href="/attendance/course/{{course.id}}" class="btn">Mark Attendance</a>
+    <a href="/reports/attendance/{{course.id}}" class="btn">Attendance Report</a>
+    <a href="/courses" class="btn btn-secondary">Back to Courses</a>
+</div>
